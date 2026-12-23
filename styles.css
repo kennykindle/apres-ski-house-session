@@ -380,11 +380,18 @@ html.gesperrt { overflow: hidden; }
 
 /* ---------- Line-up ---------- */
 .lineup-satz { margin-top: clamp(28px, 3.200vw, 44px); }
-.djs { display: grid; gap: 30px; }
-/* Handy: Name und Button in einer Zeile, Herkunft darunter */
-.dj { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 6px 12px; }
+/* Jeder DJ in einer eigenen dunklen Box, die Buttons unten auf einer Linie */
+.djs { display: grid; gap: 8px; }
+.dj {
+  display: flex; flex-direction: column;
+  min-width: 0;
+  padding: 24px 18px 18px;
+  border-radius: 26px;
+  background: var(--anthrazit);
+  color: var(--weiss);
+}
 .dj h3 {
-  color: var(--blau);
+  margin-left: -.062em;
   font-size: 8.200vw;
   line-height: 1;
   letter-spacing: var(--eng);
@@ -392,14 +399,19 @@ html.gesperrt { overflow: hidden; }
   white-space: nowrap;
   -webkit-text-stroke: .016em currentColor;
 }
-.dj .knopf { grid-area: 1 / 2; padding-inline: .8em; font-size: .9375rem; }
-.dj-herkunft { grid-column: 1 / -1; line-height: 1.250; }
+.dj-herkunft { margin-top: 6px; margin-bottom: 22px; line-height: 1.250; }
+.dj-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; }
+.dj-links .knopf { flex: 1 1 0; min-width: max-content; justify-content: space-between; padding-inline: 1em; font-size: .9375rem; }
+@media (hover: hover) and (pointer: fine) {
+  .dj-links .knopf:hover { background: var(--weiss); color: var(--blau); }
+}
+@media (max-width: 389px) { .dj-links .knopf { padding-inline: .8em; } }
+@media (max-width: 359px) { .dj { padding-inline: 14px; } .dj-links .knopf { padding-inline: .7em; font-size: .875rem; } }
 @media (min-width: 768px) {
-  .djs { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3.500cqi; }
-  .dj { grid-template-columns: auto; justify-items: start; align-content: start; gap: 0; }
-  .dj h3 { margin-left: -.062em; font-size: 3.800vw; font-size: 4.600cqi; }
-  .dj-herkunft { margin-top: 10px; font-size: clamp(1rem, 1.250vw, 1.125rem); }
-  .dj .knopf { grid-area: auto; margin-top: 22px; padding-inline: 1.250em; }
+  .djs { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .dj { padding: clamp(22px, 2.600cqi, 32px) clamp(18px, 2.400cqi, 28px) clamp(18px, 2.400cqi, 28px); border-radius: 32px; }
+  .dj h3 { font-size: 3.400vw; font-size: 4.100cqi; }
+  .dj-herkunft { margin-top: 10px; margin-bottom: clamp(30px, 4.500cqi, 54px); font-size: clamp(1rem, 1.250vw, 1.125rem); }
 }
 
 /* ---------- Tickets ---------- */
