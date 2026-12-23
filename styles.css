@@ -412,7 +412,7 @@ html.gesperrt { overflow: hidden; }
   border-radius: 29px;
   color: var(--weiss);
 }
-.tafel-dunkel { flex-direction: row; align-items: center; justify-content: space-between; min-height: 0; padding: 15px 20px 17px; border-radius: 20px; background: var(--anthrazit); }
+.tafel-dunkel { flex-direction: row; align-items: flex-start; justify-content: space-between; min-height: 0; padding: 15px 20px 17px; border-radius: 20px; background: var(--anthrazit); }
 .tafel-klein { font-size: .875rem; line-height: 1.200; }
 .tafel-gross {
   font-weight: 700; line-height: .800;
@@ -420,6 +420,8 @@ html.gesperrt { overflow: hidden; }
   font-feature-settings: "case", "kern";
 }
 .tafel-dunkel .tafel-gross { margin-top: 9px; font-size: 6vw; font-size: 6.500cqi; }
+.tafel-dunkel .tafel-gross + .tafel-gross { margin-top: 12px; }
+.tafel-zusatz { margin-top: 9px; }
 .tafel-weiss { min-height: 88px; border-radius: 22px; background: var(--weiss); color: var(--anthrazit); gap: 18px; }
 .ansage {
   color: var(--blau);
@@ -465,12 +467,18 @@ html.gesperrt { overflow: hidden; }
   .shop { grid-column: 1 / -1; }
   .shop-rahmen { min-height: 545px; padding: 8px; border-radius: 30px; }
 }
-@media (max-width: 359px) { .shop-rahmen { min-height: 685px; } }
+@media (max-width: 359px) {
+  .shop-rahmen { min-height: 685px; }
+  .tafel-dunkel { padding-inline: 16px; }
+  .tafel-dunkel .tafel-gross { font-size: 6cqi; }
+}
 /* Laptop: Angaben links, Shop rechts */
 @media (min-width: 1000px) {
   html[data-tickets="live"][data-shop="embed"] .tafeln { grid-template-columns: minmax(0, 1fr) minmax(0, 1.550fr); }
   html[data-tickets="live"][data-shop="embed"] .tafel-dunkel { grid-column: 1; align-self: start; flex-direction: column; align-items: start; gap: 30px; padding: 28px 28px 32px; border-radius: 30px; }
   html[data-tickets="live"][data-shop="embed"] .tafel-dunkel .tafel-gross { margin-top: 12px; font-size: 3.150cqi; }
+  html[data-tickets="live"][data-shop="embed"] .tafel-dunkel .tafel-gross + .tafel-gross { margin-top: 16px; }
+  html[data-tickets="live"][data-shop="embed"] .tafel-zusatz { margin-top: 12px; }
   html[data-tickets="live"][data-shop="embed"] .shop { grid-column: 2; }
 }
 
