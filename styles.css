@@ -449,7 +449,6 @@ html.gesperrt { overflow: hidden; }
   position: absolute; inset: 0; display: grid; place-content: center;
   color: var(--blau); font-weight: 700; letter-spacing: -.03em;
 }
-.shop-start { display: grid; gap: 18px; place-self: center; justify-items: center; max-width: 30em; padding: 16px; text-align: center; }
 .shop-direkt { margin-top: 16px; text-align: center; font-weight: 700; letter-spacing: -.03em; }
 .shop-direkt a { display: inline-block; padding: 10px; }
 .shop-ohne-js a { border-radius: 14px; padding: 14px 20px; background: var(--weiss); }

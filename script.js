@@ -39,9 +39,8 @@
     daten.textContent = JSON.stringify(event);
   }
 
-  /* ---------- Shop erst nach Klick laden ----------
-     Klick auf einen Ticket-Button lädt den Shop gleich mit. Wer die Adresse mit
-     #tickets direkt aufruft, sieht zuerst den Button «Ticketshop laden».        */
+  /* ---------- Shop laden ----------
+     Lädt, sobald die Ticket-Ansicht aufgeht. Die Startseite holt noch nichts vom Anbieter. */
   var shopGeladen = false;
   var shopLaden = function () {
     if (shopGeladen || !live || shop !== 'embed') return;
@@ -80,10 +79,6 @@
       if (!warten) weiter();
     })();
   };
-  document.getElementById('shop-laden').addEventListener('click', function () {
-    shopLaden();
-    document.getElementById('shop-rahmen').focus({ preventScroll: true });
-  });
 
   /* ---------- Karten-App ----------
      Der Link im HTML öffnet auf iPhone und Mac die App «Karten». Android öffnet mit «geo:»
@@ -137,6 +132,7 @@
       }
       offen = neu;
       stand();
+      if (neu && neu.id === 'tickets') shopLaden();
     }
     if (el && el !== neu) el.scrollIntoView({ block: 'start' });
   };
@@ -155,7 +151,6 @@
     if (offen) history.replaceState(history.state, '', hash);
     else { ausloeser = a; history.pushState({ detail: true }, '', hash); }
     zeigen();
-    if (offen && offen.id === 'tickets') shopLaden();
   });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && offen) schliessen(); });
   addEventListener('popstate', zeigen);
