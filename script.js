@@ -25,7 +25,7 @@
     }
     alle('[data-ticket]').forEach(function (a) {
       if (shop === 'link') { a.href = ticketLink; a.target = '_blank'; a.rel = 'noopener'; }
-      else a.href = '#ticketshop';
+      else a.href = '#tickets';
     });
 
     // Preis und Kauflink erst jetzt in die strukturierten Daten
@@ -39,9 +39,13 @@
     daten.textContent = JSON.stringify(event);
   }
 
-  /* ---------- Shop erst nach Klick laden ---------- */
-  var laden = document.getElementById('shop-laden');
-  laden.addEventListener('click', function () {
+  /* ---------- Shop erst nach Klick laden ----------
+     Klick auf einen Ticket-Button lädt den Shop gleich mit. Wer die Adresse mit
+     #tickets direkt aufruft, sieht zuerst den Button «Ticketshop laden».        */
+  var shopGeladen = false;
+  var shopLaden = function () {
+    if (shopGeladen || !live || shop !== 'embed') return;
+    shopGeladen = true;
     var rahmen = document.getElementById('shop-rahmen');
     var inhalt = document.importNode(vorlage('TICKET_EMBED'), true);
 
@@ -51,8 +55,13 @@
       alt.replaceWith(platz);
       return { alt: alt, platz: platz };
     });
+    Array.prototype.forEach.call(inhalt.querySelectorAll('iframe'), function (f) {
+      if (!f.title) f.title = 'Ticketshop Après-Ski House-Session';
+      f.addEventListener('load', function () { rahmen.classList.remove('laedt'); });
+    });
+    rahmen.classList.add('geladen');
+    if (inhalt.querySelector('iframe')) rahmen.classList.add('laedt');
     rahmen.replaceChildren(inhalt);
-    rahmen.focus({ preventScroll: true });
 
     // Ältere Anbieter nutzen document.write. Das würde die Seite leeren.
     document.write = document.writeln = function () {
@@ -70,6 +79,10 @@
       s.platz.replaceWith(neu);
       if (!warten) weiter();
     })();
+  };
+  document.getElementById('shop-laden').addEventListener('click', function () {
+    shopLaden();
+    document.getElementById('shop-rahmen').focus({ preventScroll: true });
   });
 
   /* ---------- Karten-App ----------
@@ -142,6 +155,7 @@
     if (offen) history.replaceState(history.state, '', hash);
     else { ausloeser = a; history.pushState({ detail: true }, '', hash); }
     zeigen();
+    if (offen && offen.id === 'tickets') shopLaden();
   });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && offen) schliessen(); });
   addEventListener('popstate', zeigen);

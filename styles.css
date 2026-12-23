@@ -412,16 +412,14 @@ html.gesperrt { overflow: hidden; }
   border-radius: 29px;
   color: var(--weiss);
 }
-.tafel-blau { background: var(--blau); }
-.tafel-dunkel { background: var(--anthrazit); }
-.tafel-klein { font-size: 1rem; line-height: 1.200; }
+.tafel-dunkel { flex-direction: row; align-items: center; justify-content: space-between; min-height: 0; padding: 15px 20px 17px; border-radius: 20px; background: var(--anthrazit); }
+.tafel-klein { font-size: .875rem; line-height: 1.200; }
 .tafel-gross {
   font-weight: 700; line-height: .800;
   letter-spacing: -.065em; text-transform: uppercase; white-space: nowrap;
   font-feature-settings: "case", "kern";
 }
-.tafel-preis { font-size: 14vw; font-size: 15.500cqi; }
-.tafel-fahrt { font-size: 7vw; font-size: 7.700cqi; }
+.tafel-dunkel .tafel-gross { margin-top: 9px; font-size: 6vw; font-size: 6.500cqi; }
 .tafel-weiss { min-height: 88px; border-radius: 22px; background: var(--weiss); color: var(--anthrazit); gap: 18px; }
 .ansage {
   color: var(--blau);
@@ -432,28 +430,48 @@ html.gesperrt { overflow: hidden; }
 }
 .tafel-weiss .knopf { box-shadow: none; }
 
+/* Weisser Rahmen für den Shop des Anbieters. Der Shop meldet seine Höhe selbst,
+   min-height reserviert den Platz, damit beim Laden nichts springt. */
 .shop-rahmen {
-  display: grid;
-  min-height: 720px; /* reservierte Höhe: beim Laden springt nichts */
-  padding: 16px;
+  position: relative;
+  display: grid; align-items: start;
+  min-height: 640px;
+  padding: 4px;
   border-radius: 26px;
   background: var(--weiss);
+  box-shadow: 0 30px 60px -36px rgb(41 41 41 / .45);
 }
-.shop-rahmen iframe { max-width: 100%; }
+.shop-rahmen iframe { display: block; width: 100%; max-width: 100%; border: 0; border-radius: 22px; }
+.shop-rahmen.laedt::before {
+  content: "Ticketshop wird geladen …";
+  position: absolute; inset: 0; display: grid; place-content: center;
+  color: var(--blau); font-weight: 700; letter-spacing: -.03em;
+}
 .shop-start { display: grid; gap: 18px; place-self: center; justify-items: center; max-width: 30em; padding: 16px; text-align: center; }
-.shop-direkt { margin-top: 18px; text-align: center; font-weight: 700; letter-spacing: -.03em; }
+.shop-direkt { margin-top: 16px; text-align: center; font-weight: 700; letter-spacing: -.03em; }
 .shop-direkt a { display: inline-block; padding: 10px; }
+.shop-ohne-js a { border-radius: 14px; padding: 14px 20px; background: var(--weiss); }
+.shop-hinweis { display: none; max-width: 34em; margin: 4px auto 0; font-size: .875rem; line-height: 1.400; text-align: center; text-wrap: balance; }
+.shop-rahmen.geladen ~ .shop-hinweis { display: block; }
 
 @media (min-width: 768px) {
   .tafeln { grid-template-columns: 1.050fr 1fr; gap: 1.500cqi; }
   .tafel { min-height: 17.500cqi; padding: 2.400cqi 2.800cqi; border-radius: 4.400cqi; justify-content: space-between; }
-  .tafel-klein { font-size: clamp(1rem, 1.800cqi, 1.1875rem); }
-  .tafel-preis { font-size: 7.200cqi; }
-  .tafel-fahrt { font-size: 5.200cqi; line-height: .880; white-space: normal; }
+  .tafel-klein { font-size: 1rem; }
+  .tafel-dunkel { grid-column: 1 / -1; min-height: 0; padding: 20px 28px 22px; border-radius: 24px; }
+  .tafel-dunkel .tafel-gross { font-size: clamp(1.625rem, 3cqi, 2.250rem); }
   .tafel-weiss { grid-column: 1 / -1; flex-direction: row; align-items: center; min-height: 8.400cqi; padding-block: 18px; border-radius: 2.200cqi; }
   .ansage { font-size: clamp(1.250rem, 2.700cqi, 1.875rem); }
   .shop { grid-column: 1 / -1; }
-  .shop-rahmen { min-height: 760px; padding: 28px; border-radius: 2.800cqi; }
+  .shop-rahmen { min-height: 545px; padding: 8px; border-radius: 30px; }
+}
+@media (max-width: 359px) { .shop-rahmen { min-height: 685px; } }
+/* Laptop: Angaben links, Shop rechts */
+@media (min-width: 1000px) {
+  html[data-tickets="live"][data-shop="embed"] .tafeln { grid-template-columns: minmax(0, 1fr) minmax(0, 1.550fr); }
+  html[data-tickets="live"][data-shop="embed"] .tafel-dunkel { grid-column: 1; align-self: start; flex-direction: column; align-items: start; gap: 30px; padding: 28px 28px 32px; border-radius: 30px; }
+  html[data-tickets="live"][data-shop="embed"] .tafel-dunkel .tafel-gross { margin-top: 12px; font-size: 3.150cqi; }
+  html[data-tickets="live"][data-shop="embed"] .shop { grid-column: 2; }
 }
 
 /* ---------- Ablauf ---------- */
