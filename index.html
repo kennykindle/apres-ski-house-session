@@ -28,7 +28,6 @@
 <link rel="preload" href="assets/img/wolken-hero-m.webp" as="image" type="image/webp" media="(max-width: 767px)">
 <link rel="preload" href="assets/img/wolken-hero-d.webp" as="image" type="image/webp" media="(min-width: 768px)">
 <link rel="stylesheet" href="styles.css">
-<noscript><style>.nur-bald { display: none !important; } .box .nur-live, .leiste .nur-live { display: inline !important; }</style></noscript>
 
 <!-- Strukturierte Event-Daten. Preis und Kauflink ergänzt script.js erst beim Status "live". -->
 <script type="application/ld+json" id="event-daten">
@@ -59,7 +58,7 @@
     { "@type": "MusicGroup", "name": "Marcism", "sameAs": "https://soundcloud.com/marcism2" },
     { "@type": "MusicGroup", "name": "Kowalski", "sameAs": "https://soundcloud.com/christiankowalski" }
   ],
-  "organizer": { "@type": "Organization", "name": "GW Events", "url": "https://www.guw.li/", "sameAs": "https://www.instagram.com/gw.events/" }
+  "organizer": { "@type": "Organization", "name": "GW Events", "url": "https://www.guw.li/", "sameAs": "https://www.instagram.com/gwevents.li/" }
 }
 </script>
 </head>
@@ -75,7 +74,7 @@
 
      Ist nur TICKET_LINK ausgefüllt, führen alle Ticket-Buttons direkt zum
      Anbieter. Sind bei "live" beide leer, bleibt die Seite auf "bald".      -->
-<template id="TICKET_STATUS">live</template>
+<template id="TICKET_STATUS">bald</template>
 <template id="TICKET_LINK">https://eventfrog.ch/de/p/partys/house-techno/apres-ski-house-session-triesenberg-7541516669396491078.html</template>
 <template id="TICKET_EMBED">
 <script src="https://embed.eventfrog.ch/api/scripts/embed/event.js"></script><iframe width="100%" height="100%" src="https://embed.eventfrog.ch/de/p/partys/house-techno/apres-ski-house-session-triesenberg-7541516669396491078.html?color=4861D5&infobox=0&description=0&location=0&organizer=0&sponsors=0"></iframe>
@@ -174,7 +173,7 @@
 </main>
 
 <footer class="ende">
-  <a class="insta" data-ein href="https://www.instagram.com/gw.events/" target="_blank" rel="noopener" aria-label="GW Events auf Instagram, @gw.events (neuer Tab)"><svg aria-hidden="true"><use href="#instagram"/></svg></a>
+  <a class="insta" data-ein href="https://www.instagram.com/gwevents.li/" target="_blank" rel="noopener" aria-label="GW Events auf Instagram, @gwevents.li (neuer Tab)"><svg aria-hidden="true"><use href="#instagram"/></svg></a>
 </footer>
 
 </div>
@@ -204,13 +203,10 @@
           </div>
         </div>
 
-        <!-- Ohne JavaScript: fester Link zum Shop -->
-        <noscript><p class="shop-direkt shop-ohne-js"><a href="https://eventfrog.ch/de/p/partys/house-techno/apres-ski-house-session-triesenberg-7541516669396491078.html" target="_blank" rel="noopener">Tickets bei Eventfrog kaufen</a></p></noscript>
-
         <!-- Status "bald" -->
         <div class="tafel tafel-weiss nur-bald">
           <p class="ansage">Der Vorverkauf startet bald.</p>
-          <a class="knopf" href="https://www.instagram.com/gw.events/" target="_blank" rel="noopener">Auf Instagram folgen<span class="sr"> (neuer Tab)</span><svg class="symbol" aria-hidden="true"><use href="#winkel-rechts"/></svg></a>
+          <a class="knopf" href="https://www.instagram.com/gwevents.li/" target="_blank" rel="noopener">Auf Instagram folgen<span class="sr"> (neuer Tab)</span><svg class="symbol" aria-hidden="true"><use href="#winkel-rechts"/></svg></a>
         </div>
 
         <!-- Status "live", nur Direktlink -->
