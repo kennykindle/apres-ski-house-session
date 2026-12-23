@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Après-Ski House-Session · 27. Februar 2027 · Bergrestaurant Sareis, Malbun</title>
+<meta name="description" content="House im Bergrestaurant Sareis in Malbun: Samstag, 27. Februar 2027, 13.00–19.30 Uhr. Mit Duontos, Marcism und Kowalski. CHF 50.– inklusive Berg- &amp; Talfahrt.">
+<link rel="canonical" href="https://www.guw.li/">
+<meta name="theme-color" content="#ffffff">
+
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_CH">
+<meta property="og:url" content="https://www.guw.li/">
+<meta property="og:title" content="Après-Ski House-Session">
+<meta property="og:description" content="Samstag, 27. Februar 2027, 13.00–19.30 Uhr, Bergrestaurant Sareis, Malbun. CHF 50.– inklusive Berg- &amp; Talfahrt.">
+<meta property="og:image" content="https://www.guw.li/assets/img/vorschau.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Après-Ski House-Session, Bergrestaurant Sareis, 27. Februar, 13.00–19.30. Schwebende Insel mit Bergrestaurant und Sesselbahn im Schnee.">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="assets/img/favicon-96.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+
+<link rel="preload" href="assets/fonts/archivo-semiexpanded-bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/archivo-semiexpanded-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/img/wolken-hero-m.webp" as="image" type="image/webp" media="(max-width: 767px)">
+<link rel="preload" href="assets/img/wolken-hero-d.webp" as="image" type="image/webp" media="(min-width: 768px)">
+<link rel="stylesheet" href="styles.css">
+
+<!-- Strukturierte Event-Daten. Preis und Kauflink ergänzt script.js erst beim Status "live". -->
+<script type="application/ld+json" id="event-daten">
+{
+  "@context": "https://schema.org",
+  "@type": "MusicEvent",
+  "name": "Après-Ski House-Session",
+  "description": "House im Bergrestaurant Sareis in Malbun mit Duontos, Marcism und Kowalski. Berg- & Talfahrt sind im Ticket inbegriffen.",
+  "startDate": "2027-02-27T13:00:00+01:00",
+  "endDate": "2027-02-27T19:30:00+01:00",
+  "eventStatus": "https://schema.org/EventScheduled",
+  "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+  "typicalAgeRange": "18-",
+  "url": "https://www.guw.li/",
+  "image": ["https://www.guw.li/assets/img/vorschau.jpg"],
+  "location": {
+    "@type": "Place",
+    "name": "Bergrestaurant Sareis",
+    "address": {
+      "@type": "PostalAddress",
+      "postalCode": "9497",
+      "addressLocality": "Malbun",
+      "addressCountry": "LI"
+    }
+  },
+  "performer": [
+    { "@type": "MusicGroup", "name": "Duontos", "sameAs": "https://soundcloud.com/duontos" },
+    { "@type": "MusicGroup", "name": "Marcism", "sameAs": "https://soundcloud.com/marcism2" },
+    { "@type": "MusicGroup", "name": "Kowalski", "sameAs": "https://soundcloud.com/christiankowalski" }
+  ],
+  "organizer": { "@type": "Organization", "name": "GW Events", "url": "https://www.guw.li/", "sameAs": "https://www.instagram.com/gw.events/" }
+}
+</script>
+</head>
+<body>
+
+<!-- ╔══════════════════════════════════════════════════════════════════════╗
+     ║  TICKETSHOP: nur diese drei Werte ändern                             ║
+     ╚══════════════════════════════════════════════════════════════════════╝
+     TICKET_STATUS  bald  = Vorverkauf noch nicht gestartet
+                    live  = Vorverkauf läuft
+     TICKET_LINK    Direktlink zum Shop, z. B. https://anbieter.ch/event
+     TICKET_EMBED   Einbettungscode des Anbieters, unverändert einfügen
+
+     Ist nur TICKET_LINK ausgefüllt, führen alle Ticket-Buttons direkt zum
+     Anbieter. Sind bei "live" beide leer, bleibt die Seite auf "bald".      -->
+<template id="TICKET_STATUS">bald</template>
+<template id="TICKET_LINK"></template>
+<template id="TICKET_EMBED">
+</template>
+
+<script>
+/* Setzt den Zustand, bevor etwas gezeichnet wird. So springt nichts. */
+(function () {
+  var wert = function (id) { return document.getElementById(id).innerHTML.replace(/&amp;/g, '&').trim(); };
+  var html = document.documentElement;
+  var live = wert('TICKET_STATUS').toLowerCase() === 'live';
+  var embed = wert('TICKET_EMBED') !== '';
+  var link = /^https:\/\//.test(wert('TICKET_LINK'));
+  html.dataset.tickets = live && (embed || link) ? 'live' : 'bald';
+  if (embed) html.dataset.shop = 'embed'; else if (link) html.dataset.shop = 'link';
+  if (link) html.dataset.direktlink = '';
+  // Einblendungen nur, wenn Bewegung erwünscht ist
+  if (window.IntersectionObserver && !matchMedia('(prefers-reduced-motion: reduce)').matches) html.classList.add('bewegt');
+})();
+</script>
+
+<a class="sprung" href="#inhalt">Zum Inhalt</a>
+
+<!-- Symbole -->
+<svg width="0" height="0" class="symbole" aria-hidden="true" focusable="false">
+  <symbol id="winkel-ab" viewBox="0 0 24 14"><path d="M2 2l10 10L22 2" fill="none" stroke="currentColor" stroke-width="3"/></symbol>
+  <symbol id="winkel-rechts" viewBox="0 0 12 20"><path d="M2 2l8 8-8 8" fill="none" stroke="currentColor" stroke-width="2.800"/></symbol>
+  <symbol id="winkel-links" viewBox="0 0 12 20"><path d="M10 2l-8 8 8 8" fill="none" stroke="currentColor" stroke-width="2.800"/></symbol>
+  <symbol id="instagram" viewBox="0 0 32 32"><rect x="3.500" y="3.500" width="25" height="25" rx="7.500" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="16" cy="16" r="5.800" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="23.200" cy="8.800" r="1.900" fill="currentColor"/></symbol>
+</svg>
+
+<div class="seite" id="seite">
+
+<div class="hero">
+  <header class="kopf rand">
+    <div class="logos">
+      <a href="https://sareis-bergrestaurant.li/" target="_blank" rel="noopener"><img src="assets/img/logo-sareis-anthrazit.webp" width="560" height="178" alt="Bergrestaurant Sareis"><span class="sr"> (neuer Tab)</span></a>
+      <span class="logos-strich" aria-hidden="true"></span>
+      <img src="assets/img/logo-gw-anthrazit.webp" width="560" height="158" alt="GW Events">
+    </div>
+  </header>
+
+  <div class="hero-text rand">
+    <div class="satz">
+      <h1 class="titel">
+        <span class="zeile zeile-1">Après-Ski</span>
+        <span class="zeile zeile-2">House-Session</span>
+      </h1>
+      <div class="balken-paar">
+        <a class="balken balken-blau" href="https://sareis-bergrestaurant.li/" target="_blank" rel="noopener">Bergrestaurant Sareis<span class="sr"> (neuer Tab)</span></a>
+        <a class="balken balken-dunkel" href="#box-tickets"><time datetime="2027-02-27T13:00+01:00">27. Februar<span class="sr"> 2027,</span></time><span class="raute" aria-hidden="true"></span><span>13.00–19.30<span class="sr"> Uhr, zu den Tickets</span></span></a>
+      </div>
+    </div>
+  </div>
+
+  <picture class="insel">
+    <source type="image/avif" sizes="(min-width: 1512px) 620px, (min-width: 768px) 43vw, 86vw"
+      srcset="assets/img/insel-480.avif 480w, assets/img/insel-800.avif 800w, assets/img/insel-1200.avif 1200w, assets/img/insel-1680.avif 1680w, assets/img/insel-2200.avif 2200w">
+    <img src="assets/img/insel-1200.webp" sizes="(min-width: 1512px) 620px, (min-width: 768px) 43vw, 86vw"
+      srcset="assets/img/insel-480.webp 480w, assets/img/insel-800.webp 800w, assets/img/insel-1200.webp 1200w, assets/img/insel-1680.webp 1680w, assets/img/insel-2200.webp 2200w"
+      width="1200" height="804" fetchpriority="high"
+      onload="this.parentNode.classList.add('da')"
+      alt="Schwebende Insel im Schnee mit dem Bergrestaurant Sareis, Sonnenterrasse, Bar und Sesselbahn">
+  </picture>
+
+  <a class="zu-tickets" href="#box-tickets" id="zu-tickets"><span><span class="sr">Zum Bereich </span>Tickets</span><svg class="symbol" aria-hidden="true"><use href="#winkel-ab"/></svg></a>
+</div>
+
+<main id="inhalt" tabindex="-1">
+  <div class="boxen rand" id="uebersicht">
+    <a class="box box-tickets" href="#tickets" data-ticket id="box-tickets" data-ein>
+      <h2>Tickets</h2>
+      <span class="box-preis">CHF&nbsp;50.–</span>
+      <span class="box-text">Inklusive Berg- &amp;&nbsp;Talfahrt. Ab&nbsp;18&nbsp;Jahren.</span>
+      <span class="box-knopf">
+        <span class="nur-bald">Tickets bald erhältlich</span><span class="nur-live">Ticket sichern</span>
+        <svg class="symbol" aria-hidden="true"><use href="#winkel-rechts"/></svg>
+      </span>
+    </a>
+    <a class="box" href="#lineup" data-ein>
+      <h2>DJ Line-up</h2>
+      <span class="box-text">Duontos, Marcism, Kowalski</span>
+      <svg class="symbol" aria-hidden="true"><use href="#winkel-rechts"/></svg>
+    </a>
+    <a class="box" href="#ablauf" data-ein>
+      <h2>Ablauf</h2>
+      <span class="box-text">13.00–19.30&nbsp;Uhr, danach&nbsp;Afterparty</span>
+      <svg class="symbol" aria-hidden="true"><use href="#winkel-rechts"/></svg>
+    </a>
+    <a class="box" href="#anfahrt" data-ein>
+      <h2>Anfahrt</h2>
+      <span class="box-text">Bergrestaurant Sareis, 9497&nbsp;Malbun</span>
+      <svg class="symbol" aria-hidden="true"><use href="#winkel-rechts"/></svg>
+    </a>
+  </div>
+</main>
+
+<footer class="ende">
+  <a class="insta" data-ein href="https://www.instagram.com/gw.events/" target="_blank" rel="noopener" aria-label="GW Events auf Instagram, @gw.events (neuer Tab)"><svg aria-hidden="true"><use href="#instagram"/></svg></a>
+</footer>
+
+</div>
+
+<!-- Detailansichten: öffnen sich über die Boxen, ohne JavaScript per Sprungmarke -->
+<div class="details" id="details" role="dialog" aria-modal="true" aria-labelledby="tickets-titel">
+  <div class="details-kopf rand">
+    <a class="knopf knopf-dunkel" href="#uebersicht" id="zurueck"><svg class="symbol" aria-hidden="true"><use href="#winkel-links"/></svg>Zurück</a>
+    <div class="logos" aria-hidden="true">
+      <img src="assets/img/logo-sareis-anthrazit.webp" width="560" height="178" alt="">
+      <span class="logos-strich"></span>
+      <img src="assets/img/logo-gw-anthrazit.webp" width="560" height="158" alt="">
+    </div>
+  </div>
+
+  <section class="detail rand" id="tickets" aria-labelledby="tickets-titel">
+      <h2 id="tickets-titel" class="ueberschrift" tabindex="-1">Tickets</h2>
+      <div class="tafeln satz">
+        <div class="tafel tafel-blau">
+          <p class="tafel-klein">Eintritt ab 18&nbsp;Jahren</p>
+          <p class="tafel-gross tafel-preis">CHF&nbsp;50.–</p>
+        </div>
+        <div class="tafel tafel-dunkel">
+          <p class="tafel-klein">Im Ticket inbegriffen</p>
+          <p class="tafel-gross tafel-fahrt">Berg- &amp; Talfahrt</p>
+        </div>
+
+        <!-- Status "bald" -->
+        <div class="tafel tafel-weiss nur-bald">
+          <p class="ansage">Der Vorverkauf startet bald.</p>
+          <a class="knopf" href="https://www.instagram.com/gw.events/" target="_blank" rel="noopener">Auf Instagram folgen<span class="sr"> (neuer Tab)</span><svg class="symbol" aria-hidden="true"><use href="#winkel-rechts"/></svg></a>
+        </div>
+
+        <!-- Status "live", nur Direktlink -->
+        <div class="tafel tafel-weiss nur-live nur-shoplink">
+          <p class="ansage">Der Vorverkauf läuft.</p>
+          <a class="knopf knopf-gross" href="#tickets" data-ticket>Ticket sichern<span class="sr"> (neuer Tab)</span><svg class="symbol" aria-hidden="true"><use href="#winkel-rechts"/></svg></a>
+        </div>
+
+        <!-- Status "live", eingebetteter Shop -->
+        <div class="shop nur-live nur-embed" id="ticketshop">
+          <div class="shop-rahmen" id="shop-rahmen" tabindex="-1">
+            <div class="shop-start" id="shop-start">
+              <p class="ansage">Der Vorverkauf läuft.</p>
+              <p>Beim Laden werden Daten an den Ticketanbieter übertragen. Dabei können Cookies gesetzt werden.</p>
+              <button class="knopf knopf-gross" type="button" id="shop-laden">Ticketshop laden</button>
+            </div>
+          </div>
+          <p class="shop-direkt nur-direktlink"><a data-shop-link href="#tickets" target="_blank" rel="noopener">Shop lädt nicht? Hier Tickets kaufen</a></p>
+        </div>
+      </div>
+  </section>
+
+  <section class="detail rand" id="lineup" aria-labelledby="lineup-titel">
+    <h2 id="lineup-titel" class="ueberschrift" tabindex="-1">DJ Line-up</h2>
+    <div class="lineup-satz"><ul class="djs">
+      <li class="dj">
+        <h3>Duontos</h3>
+        <p class="dj-herkunft">Liechtenstein / Lissabon</p>
+        <a class="knopf knopf-dunkel" href="https://soundcloud.com/duontos" target="_blank" rel="noopener"><span class="sr">Duontos auf </span>SoundCloud<span class="sr"> (neuer Tab)</span><svg class="symbol" aria-hidden="true"><use href="#winkel-rechts"/></svg></a>
+      </li>
+      <li class="dj">
+        <h3>Marcism</h3>
+        <p class="dj-herkunft">Zürich</p>
+        <a class="knopf knopf-dunkel" href="https://soundcloud.com/marcism2" target="_blank" rel="noopener"><span class="sr">Marcism auf </span>SoundCloud<span class="sr"> (neuer Tab)</span><svg class="symbol" aria-hidden="true"><use href="#winkel-rechts"/></svg></a>
+      </li>
+      <li class="dj">
+        <h3>Kowalski</h3>
+        <p class="dj-herkunft">Liechtenstein / Berlin</p>
+        <a class="knopf knopf-dunkel" href="https://soundcloud.com/christiankowalski" target="_blank" rel="noopener"><span class="sr">Kowalski auf </span>SoundCloud<span class="sr"> (neuer Tab)</span><svg class="symbol" aria-hidden="true"><use href="#winkel-rechts"/></svg></a>
+      </li>
+    </ul></div>
+  </section>
+
+  <section class="detail rand" id="ablauf" aria-labelledby="ablauf-titel">
+    <h2 id="ablauf-titel" class="ueberschrift" tabindex="-1">Ablauf</h2>
+    <dl class="zeiten">
+      <div><dt>Beginn</dt><dd><time datetime="2027-02-27T13:00+01:00">13.00</time></dd></div>
+      <div><dt>Ende</dt><dd><time datetime="2027-02-27T19:30+01:00">19.30</time></dd></div>
+      <div><dt>Letzte Talfahrt</dt><dd><span class="fehlt">[FEHLT: Uhrzeit]</span></dd></div>
+    </dl>
+    <div class="afterparty">
+      <h3>Afterparty <span>@Elchbar</span></h3>
+      <p>Im Anschluss in der Elchbar in Malbun. Eintritt gratis.</p>
+    </div>
+  </section>
+
+  <section class="detail rand anfahrt" id="anfahrt" aria-labelledby="anfahrt-titel">
+    <h2 id="anfahrt-titel" class="ueberschrift" tabindex="-1">Anfahrt</h2>
+    <div class="ort">
+        <address>Bergrestaurant Sareis<br>9497 Malbun<br>Liechtenstein</address>
+        <div class="karten-knoepfe">
+          <a class="knopf knopf-dunkel" id="karten-app" href="https://maps.apple.com/?ll=47.10269,9.62033&amp;q=Bergrestaurant%20Sareis" target="_blank" rel="noopener">In Karten-App öffnen<span class="sr"> (neuer Tab)</span><svg class="symbol" aria-hidden="true"><use href="#winkel-rechts"/></svg></a>
+          <a class="knopf knopf-dunkel" id="google-maps" href="https://www.google.com/maps/search/?api=1&amp;query=Bergrestaurant+Sareis+Malbun" target="_blank" rel="noopener">In Google-Maps öffnen<span class="sr"> (neuer Tab)</span><svg class="symbol" aria-hidden="true"><use href="#winkel-rechts"/></svg></a>
+        </div>
+      </div>
+    <dl class="wege">
+        <div><dt>ÖV</dt><dd>Mit dem Bus nach Malbun, dann mit der Sesselbahn Sareis hoch.</dd></div>
+        <div><dt>Auto</dt><dd>In Malbun parkieren, dann mit der Sesselbahn Sareis hoch.</dd></div>
+        <div><dt>Bahn</dt><dd>Berg- &amp;&nbsp;Talfahrt sind im Ticket inbegriffen.</dd></div>
+      </dl>
+    <!-- Eigene Karte, liegt auf der Website: keine Verbindung zu Google oder anderen Diensten.
+         Lage der Beschriftungen in Metern ab Bildmitte (--x nach rechts, --y nach unten). -->
+    <div class="karte">
+      <a href="https://www.google.com/maps/search/?api=1&amp;query=Bergrestaurant+Sareis+Malbun" target="_blank" rel="noopener" aria-label="Karte: Bergrestaurant Sareis, Sesselbahn Sareis und Malbun. In Google Maps öffnen (neuer Tab)">
+        <picture>
+          <source media="(min-width: 700px)" srcset="assets/img/karte-d.svg">
+          <img src="assets/img/karte-m.svg" alt="" loading="lazy">
+        </picture>
+        <span class="ort-malbun" style="--x: var(--malbun-x); --y: var(--malbun-y)">Malbun</span>
+        <span class="ort-bahn" style="--x: -66; --y: 56">Sesselbahn Sareis</span>
+        <span class="ort-land" style="--x: 920; --y: -190">Liechtenstein</span>
+        <span class="ort-land" style="--x: 1320; --y: -190">Österreich</span>
+        <span class="ort-pin" style="--x: 330; --y: -40"><b>Bergrestaurant Sareis</b></span>
+      </a>
+      <a class="quelle" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap-Mitwirkende<span class="sr"> (neuer Tab)</span></a>
+    </div>
+  </section>
+</div>
+
+<!-- Ticket-Button, der am Handy nach dem Hero unten stehen bleibt -->
+<div class="leiste" id="leiste">
+  <a class="knopf knopf-gross" href="#tickets" data-ticket>
+    <span class="nur-bald">Tickets bald erhältlich</span><span class="nur-live">Ticket sichern</span>
+    <svg class="symbol" aria-hidden="true"><use href="#winkel-rechts"/></svg>
+  </a>
+</div>
+
+<script src="script.js" defer></script>
+</body>
+</html>
