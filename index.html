@@ -130,15 +130,18 @@
     </div>
   </div>
 
-  <picture class="insel">
-    <source type="image/avif" sizes="(min-width: 1512px) 620px, (min-width: 768px) 43vw, 86vw"
-      srcset="assets/img/insel-480.avif 480w, assets/img/insel-800.avif 800w, assets/img/insel-1200.avif 1200w, assets/img/insel-1680.avif 1680w, assets/img/insel-2200.avif 2200w">
-    <img src="assets/img/insel-1200.webp" sizes="(min-width: 1512px) 620px, (min-width: 768px) 43vw, 86vw"
-      srcset="assets/img/insel-480.webp 480w, assets/img/insel-800.webp 800w, assets/img/insel-1200.webp 1200w, assets/img/insel-1680.webp 1680w, assets/img/insel-2200.webp 2200w"
-      width="1200" height="804" fetchpriority="high"
-      onload="this.parentNode.classList.add('da')"
-      alt="Schwebende Insel im Schnee mit dem Bergrestaurant Sareis, Sonnenterrasse, Bar und Sesselbahn">
-  </picture>
+  <a class="insel" href="#tickets" data-ticket>
+    <span class="sr">Zu den Tickets</span>
+    <picture>
+      <source type="image/avif" sizes="(min-width: 1512px) 620px, (min-width: 768px) 43vw, 86vw"
+        srcset="assets/img/insel-480.avif 480w, assets/img/insel-800.avif 800w, assets/img/insel-1200.avif 1200w, assets/img/insel-1680.avif 1680w, assets/img/insel-2200.avif 2200w">
+      <img src="assets/img/insel-1200.webp" sizes="(min-width: 1512px) 620px, (min-width: 768px) 43vw, 86vw"
+        srcset="assets/img/insel-480.webp 480w, assets/img/insel-800.webp 800w, assets/img/insel-1200.webp 1200w, assets/img/insel-1680.webp 1680w, assets/img/insel-2200.webp 2200w"
+        width="1200" height="804" fetchpriority="high"
+        onload="this.closest('.insel').classList.add('da')"
+        alt="Schwebende Insel im Schnee mit dem Bergrestaurant Sareis, Sonnenterrasse, Bar und Sesselbahn">
+    </picture>
+  </a>
 
   <a class="zu-tickets" href="#box-tickets" id="zu-tickets"><span><span class="sr">Zum Bereich </span>Tickets</span><svg class="symbol" aria-hidden="true"><use href="#winkel-ab"/></svg></a>
 </div>
